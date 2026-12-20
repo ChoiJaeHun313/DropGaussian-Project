@@ -1,0 +1,13 @@
+{
+  "gaussian_count": 73387,
+  "mask_count": 14677,
+  "mask_rate": 0.1999945494433619,
+  "iteration": 10000,
+  "voxel_size": 0.2,
+  "baseline_train_psnr": 34.07342402140299,
+  "cameras": [
+    "IMG_4027",
+    "IMG_4036",
+    "IMG_4045"
+  ]
+}

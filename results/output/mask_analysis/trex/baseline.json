@@ -1,0 +1,13 @@
+{
+  "gaussian_count": 59755,
+  "mask_count": 11951,
+  "mask_rate": 0.2,
+  "iteration": 10000,
+  "voxel_size": 0.2,
+  "baseline_train_psnr": 36.670431772867836,
+  "cameras": [
+    "DJI_20200223_163551_210",
+    "DJI_20200223_163616_980",
+    "DJI_20200223_163654_571"
+  ]
+}

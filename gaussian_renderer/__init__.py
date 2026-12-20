@@ -83,17 +83,20 @@ def render(viewpoint_camera, pc : GaussianModel, pipe, bg_color : torch.Tensor, 
     else:
         colors_precomp = override_color
 
-    # DropGaussian
+    # Opacity-based DropGaussian: protect high-opacity Gaussians
     if is_train:
-        # Create initial compensation factor (1 for each Gaussian)
-        compensation = torch.ones(opacity.shape[0], dtype=torch.float32, device="cuda")
+        base_rate = 0.2 * (iteration / 10000)
 
-        # Apply DropGaussian with compensation
-        drop_rate = 0.2 * (iteration/10000)
-        d = torch.nn.Dropout(p=drop_rate)
-        compensation = d(compensation)
+        with torch.no_grad():
+            o = opacity.detach().squeeze(1)
+            lam = 0.5
 
-        # Apply to opacity
+            p = base_rate * (1.0 + lam * (o - o.mean()))
+            p = p.clamp(0.0, 0.95)
+
+            keep = (torch.rand_like(p) >= p).to(opacity.dtype)
+            compensation = keep / (1.0 - p)
+
         opacity = opacity * compensation[:, None]
 
     # Rasterize visible Gaussians to image, obtain their radii (on screen). 

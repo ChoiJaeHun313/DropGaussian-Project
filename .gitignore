@@ -1,0 +1,27 @@
+
+# Dataset and training outputs
+/dataset/
+/output/
+
+# Python and compiled files
+**/__pycache__/
+*.pyc
+*.so
+
+# Models and generated files
+*.pth
+*.pt
+*.ply
+*.mp4
+*.log
+
+# Local credentials
+.env
+.env.*
+
+# Build artifacts
+**/build/
+**/*.egg-info/
+*.o
+.ninja_deps
+.ninja_log
